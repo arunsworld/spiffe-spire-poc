@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: watermill-data
+  namespace: watermill
+  labels:
+    app: watermill
+spec:
+  storageClassName: local-path
+  accessModes: [ "ReadWriteOnce" ]
+  resources:
+    requests:
+      storage: 1Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: watermill
+  namespace: watermill
+  labels:
+    app: watermill
+spec:
+  selector:
+    app: watermill
+  type: NodePort
+  ports:
+    - name: app
+      port: 9090
+      targetPort: 9090
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: watermill
+  namespace: watermill
+  labels:
+    app: watermill
+spec:
+  containers:
+    - name: watermill
+      image: golang:alpine
+      command:
+        - sleep
+        - infinity
+      env:
+        - name: WM_PASSWORD
+          value: NovemberRain1992
+      volumeMounts:
+        - name: watermill-data
+          mountPath: /go
+  volumes:
+    - name: watermill-data
+      persistentVolumeClaim:
+        claimName: watermill-data

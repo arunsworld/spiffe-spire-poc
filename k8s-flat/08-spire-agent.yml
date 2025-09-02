@@ -71,13 +71,6 @@ spec:
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet
       serviceAccountName: spire-agent
-      initContainers:
-        - name: init
-          # This is a small image with wait-for-it, choose whatever image
-          # you prefer that waits for a service to be up. This image is built
-          # from https://github.com/lqhl/wait-for-it
-          image: cgr.dev/chainguard/wait-for-it
-          args: ["-t", "30", "spire-server:8081"]
       containers:
         - name: spire-agent
           image: ghcr.io/spiffe/spire-agent:nightly
